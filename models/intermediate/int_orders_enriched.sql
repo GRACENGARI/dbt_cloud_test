@@ -32,8 +32,8 @@ select
     p.max_installments,
     p.primary_payment_type,
     r.avg_review_score
-from {{ ref('stg_olist_orders') }} o
-left join {{ ref('stg_olist_customers') }} c
+from {{ ref('stg_olist__orders') }} o
+left join {{ ref('stg_olist__customers') }} c
     on o.customer_id = c.customer_id
 left join items i
     on o.order_id = i.order_id

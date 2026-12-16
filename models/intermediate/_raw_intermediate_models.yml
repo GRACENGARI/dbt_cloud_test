@@ -14,7 +14,7 @@ models:
         data_tests:
           - not_null
           - relationships:
-              to: ref('stg_olist_customers')
+              to: ref('stg_olist__customers')
               field: customer_id
 
   - name: int_order_items_enriched
@@ -30,7 +30,7 @@ models:
         data_tests:
           - not_null
           - relationships:
-              to: ref('stg_olist_orders')
+              to: ref('stg_olist__orders')
               field: order_id
       - name: order_item_number
         description: "Sequential item number within an order."
@@ -54,7 +54,7 @@ models:
           - unique
           - not_null
           - relationships:
-              to: ref('stg_olist_orders')
+              to: ref('stg_olist__orders')
               field: order_id
 
   - name: int_order_reviews_agg
@@ -66,5 +66,5 @@ models:
           - unique
           - not_null
           - relationships:
-              to: ref('stg_olist_orders')
+              to: ref('stg_olist__orders')
               field: order_id

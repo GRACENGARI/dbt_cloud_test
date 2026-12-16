@@ -1,4 +1,4 @@
---Business Question:How many orders per month? What’s the average delivery time? How many were delivered late or cancelled? What’s the average order value?
+
 {{
     config(
         tags= ['orders']

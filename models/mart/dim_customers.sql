@@ -1,4 +1,4 @@
---Business Question :Where are our customers? Who are repeat buyers? Which regions drive the most revenue?
+
 {{
     config(
         tags= ['customers']

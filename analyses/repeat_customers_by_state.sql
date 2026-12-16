@@ -1,3 +1,4 @@
+-- Which states have the highest repeat customer rate?
 select
     customer_state,
     count(*) as total_customers,
