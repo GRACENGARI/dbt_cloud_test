@@ -81,8 +81,8 @@ The marts reshape this into a star schema: two fact tables and three dimensions.
 
 Full DAG from raw sources through staging, intermediate and marts to the semantic model and its metrics.
 
-![dbt lineage graph](https://github.com/GRACENGARI/dbt_cloud_test/blob/main/lineage%20png.png)
-![dbt lineage graph](https://github.com/GRACENGARI/dbt_cloud_test/blob/main/Dag%20lineage.png)
+![dbt lineage graph](updated%20DAG.png)
+
 
 
 
