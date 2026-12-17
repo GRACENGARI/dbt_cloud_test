@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: dim_customers
-    description: "One row per unique customer. Answers: where are our customers, and who are repeat buyers?"
+    description: "One row per unique customer, with location and order history."
 
     config:
       contract:
@@ -156,11 +156,6 @@ models:
     #  purchased_at is cast to date to match the time spine
     agg_time_dimension: purchased_at
 
-    data_tests:
-      - dbt_utils.unique_combination_of_columns:
-          arguments:
-            combination_of_columns: [order_id, order_item_key]
-
     columns:
       - name: order_id
         description: "Order this item belongs to."
@@ -171,8 +166,9 @@ models:
                 to: ref('fct_orders')
                 field: order_id
       - name: order_item_key
-        description: "Item sequence number within the order."
+        description: "Surrogate key built from order_id and order_item_number."
         data_tests:
+          - unique
           - not_null
       - name: product_id
         description: "Product key."
@@ -200,7 +196,7 @@ models:
           type: foreign
           name: customer
       - name: purchased_at
-        description: "Timestamp the order was placed."
+        description: "Date the order was placed."
         granularity: day
         dimension:
           type: time

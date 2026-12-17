@@ -15,7 +15,7 @@ select
 from {{ ref('int_orders_enriched') }}
 {% if is_incremental() %}
 where purchased_at >= (
-    select timestamp_sub(max(purchased_at), interval 3 day)
+    select timestamp_sub(max(purchased_at), interval 60 day)
     from {{ this }}
 )
 {% endif %}
