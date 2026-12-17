@@ -176,7 +176,7 @@ dbt_cloud_test/
 
 ## How to run
 
-**In dbt Cloud (recommended)**
+**In dbt Cloud **
 1. Connect the BigQuery project and this GitHub repo to a dbt Cloud project.
 2. Load the 9 Olist CSVs into a BigQuery dataset named `olist_raw`.
 3. In the dbt Cloud IDE, run:
