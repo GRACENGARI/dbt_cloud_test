@@ -168,7 +168,7 @@ models:
       - name: order_purchased_at
         description: "When the order was placed."
         data tests:
-          -not_in_future
+          - not_in_future
       - name: order_approved_at
         description: "When payment was approved."
       - name: order_delivered_at
