@@ -1,11 +1,12 @@
-# Olist E-commerce Analytics: dbt Cloud + BigQuery
+# Olist E-commerce Analytics: dbt Cloud + BigQuery + Lightdash
 
 ![dbt Cloud](https://img.shields.io/badge/dbt-Cloud-FF694B?logo=dbt&logoColor=white)
 ![BigQuery](https://img.shields.io/badge/Warehouse-BigQuery-4285F4?logo=googlebigquery&logoColor=white)
+![Lightdash](https://github.com/GRACENGARI/olist-ecommerce-analytics/blob/main/slack-image-notification--sdYydVGvHtbBw9v24sR6.png)
 ![CI](https://img.shields.io/badge/CI-dbt%20Cloud%20on%20PR-brightgreen)
-![Tests](https://img.shields.io/badge/dbt%20tests-67%20passing-success)
+![Tests](https://img.shields.io/badge/dbt%20tests-69%20passing-success)
 
-An end-to-end analytics engineering project built on the **Olist Brazilian e-commerce dataset**. Raw CSVs are loaded into BigQuery, then transformed with dbt Cloud through staging, intermediate and mart layers into a star schema. A semantic layer (MetricFlow) exposes business metrics, and CI/CD runs automatically with no manual steps.
+An end-to-end analytics engineering project built on the **Olist Brazilian e-commerce dataset**. Raw CSVs are loaded into BigQuery, then transformed with dbt Cloud through staging, intermediate and mart layers into a star schema. A semantic layer (MetricFlow) exposes business metrics, and CI/CD runs automatically with no manual steps. A Lightdash dashboard on top of the dbt models presents sales performance.
 
 ---
 
@@ -15,12 +16,13 @@ An end-to-end analytics engineering project built on the **Olist Brazilian e-com
 3. [Data model](#data-model)
 4. [Lineage](#lineage)
 5. [Semantic layer and metrics](#semantic-layer-and-metrics)
-6. [Testing and data quality](#testing-and-data-quality)
-7. [CI/CD](#cicd)
-8. [Git workflow](#git-workflow)
-9. [Project structure](#project-structure)
-10. [How to run](#how-to-run)
-11. [Author](#author)
+6. [Sales dashboard](#sales-dashboard-lightdash)
+7. [Testing and data quality](#testing-and-data-quality)
+8. [CI/CD](#cicd)
+9. [Git workflow](#git-workflow)
+10. [Project structure](#project-structure)
+11. [How to run](#how-to-run)
+12. [Author](#author)
 
 ---
 
@@ -32,6 +34,7 @@ An end-to-end analytics engineering project built on the **Olist Brazilian e-com
 | **Warehouse** | Google BigQuery (`olist_raw` dataset for raw data) |
 | **Transformation** | dbt Cloud (dbt version: Latest) |
 | **Version control** | GitHub, one branch per layer, merged to `main` by pull request |
+| **Dashboard** | Lightdash |
 | **Orchestration** | dbt Cloud jobs: scheduled deploy plus CI on pull requests |
 | **Goal** | Turn normalized transactional data into analytics-ready facts, dimensions and governed metrics |
 
@@ -49,6 +52,7 @@ flowchart LR
     G[GitHub PR] -->|triggers| H[CI_Check job]
     I[Cron 06:00 EAT] -->|triggers| J[Production_Build job]
     E --> K[(BigQuery prod)]
+    F --> L[Lightdash<br/>sales dashboard]
 ```
 
 ---
@@ -58,12 +62,10 @@ flowchart LR
 ### Source schema (raw Olist)
 The raw data is normalized across 9 tables: orders, order_items, order_payments, order_reviews, customers, sellers, products, product_category and geolocation.
 
-![dbt lineage graph]("C:\Users\HP\Downloads\updated DAG.png")
-
 ### Mart star schema
 The marts reshape this into a star schema: two fact tables and three dimensions.
 
-![Mart ERD](https://github.com/GRACENGARI/dbt_cloud_test/blob/main/erd%20marts%20.png)
+![Mart ERD](erd%20marts%20.png)
 
 
 
@@ -109,6 +111,19 @@ Full DAG from raw sources through staging, intermediate and marts to the semanti
 | `cumulative_revenue` | Running total of revenue over time |
 
 Defining metrics once means every dashboard and query uses the same business definitions.
+
+---
+
+## Sales dashboard (Lightdash)
+
+I built this dashboard in Lightdash on top of my dbt models, using the Olist e-commerce data.
+
+![Olist Sales Overview](slack-image-notification--sdYydVGvHtbBw9v24sR6.png)
+
+**It shows** (January 2017 to August 2018):
+- Total revenue, order count and average order value
+- Monthly revenue, orders and freight
+- Top 10 sellers by revenue
 
 ---
 
