@@ -1,3 +1,4 @@
+-- Who are our highest-value customers?
 select
     customer_unique_id,
     customer_state,

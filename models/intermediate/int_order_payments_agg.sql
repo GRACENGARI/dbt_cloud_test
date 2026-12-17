@@ -4,5 +4,5 @@ select
     sum(total_payment_value) as total_payment_value,
     max(instalment_count) as max_installments,
     min(primary_payment_type) as primary_payment_type
-from {{ ref('stg_olist_order_payments') }}
+from {{ ref('stg_olist__order_payments') }}
 group by order_id

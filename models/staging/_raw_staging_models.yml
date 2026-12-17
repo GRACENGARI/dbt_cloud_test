@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: stg_olist_customers
+  - name: stg_olist__customers
     description: "Staged customer records from the raw Olist data."
     columns:
       - name: customer_id
@@ -20,7 +20,7 @@ models:
       - name: state
         description: "Customer state."
 
-  - name: stg_olist_geolocation
+  - name: stg_olist__geolocation
     description: "Staged Brazilian zip code geolocation data."
     columns:
       - name: zip_code_prefix
@@ -36,7 +36,7 @@ models:
       - name: state
         description: "State code."
 
-  - name: stg_olist_order_items
+  - name: stg_olist__order_items
     description: '{{ doc("order_items_grain") }}'
     data_tests:
       - dbt_utils.unique_combination_of_columns:
@@ -49,7 +49,7 @@ models:
         data_tests:
           - not_null
           - relationships:
-              to: ref('stg_olist_orders')
+              to: ref('stg_olist__orders')
               field: order_id
       - name: order_item_number
         description: "Sequential item number within an order."
@@ -60,14 +60,14 @@ models:
         data_tests:
           - not_null
           - relationships:
-              to: ref('stg_olist_products')
+              to: ref('stg_olist__products')
               field: product_id
       - name: seller_id
         description: "Seller identifier."
         data_tests:
           - not_null
           - relationships:
-              to: ref('stg_olist_sellers')
+              to: ref('stg_olist__sellers')
               field: seller_id
       - name: shipping_limit_date
         description: "Seller shipping deadline for handing the item to the carrier."
@@ -82,7 +82,7 @@ models:
           - dbt_utils.accepted_range:
               min_value: 0
 
-  - name: stg_olist_order_payments
+  - name: stg_olist__order_payments
     description: "Staged order payments. An order can have multiple payments."
     columns:
       - name: order_id
@@ -90,7 +90,7 @@ models:
         data_tests:
           - not_null
           - relationships:
-              to: ref('stg_olist_orders')
+              to: ref('stg_olist__orders')
               field: order_id
       - name: payment_sequence_number
         description: "Sequence number when multiple payment methods are used."
@@ -104,7 +104,7 @@ models:
           - dbt_utils.accepted_range:
               min_value: 0
 
-  - name: stg_olist_order_reviews
+  - name: stg_olist__order_reviews
     description: "Staged customer reviews of orders."
     columns:
       - name: review_id
@@ -116,7 +116,7 @@ models:
         data_tests:
           - not_null
           - relationships:
-              to: ref('stg_olist_orders')
+              to: ref('stg_olist__orders')
               field: order_id
       - name: review_score
         description: "Satisfaction score from 1 to 5."
@@ -137,7 +137,7 @@ models:
       - name: review_answered_at
         description: "Timestamp the survey was answered."
 
-  - name: stg_olist_orders
+  - name: stg_olist__orders
     description: "one row per order"
     columns:
       - name: order_id
@@ -150,7 +150,7 @@ models:
         data_tests:
           - not_null
           - relationships:
-              to: ref('stg_olist_customers')
+              to: ref('stg_olist__customers')
               field: customer_id
       - name: order_status
         description: '{{ doc("order_status_meaning") }}'
@@ -168,7 +168,7 @@ models:
       - name: order_purchased_at
         description: "When the order was placed."
         data tests:
-          -not_in_future
+          - not_in_future
       - name: order_approved_at
         description: "When payment was approved."
       - name: order_delivered_at
@@ -178,7 +178,7 @@ models:
       - name: order_estimated_delivery_at
         description: "Estimated delivery date given to the customer."
 
-  - name: stg_olist_product_category
+  - name: stg_olist__product_category
     description: "Staged product category name translations (Portuguese to English)."
     columns:
       - name: category_name
@@ -189,7 +189,7 @@ models:
       - name: category_name_en
         description: "Category name in English."
 
-  - name: stg_olist_products
+  - name: stg_olist__products
     description: "Staged product catalog."
     columns:
       - name: product_id
@@ -214,7 +214,7 @@ models:
       - name: width_cm
         description: "Product width in centimeters."
 
-  - name: stg_olist_sellers
+  - name: stg_olist__sellers
     description: "Staged seller records."
     columns:
       - name: seller_id

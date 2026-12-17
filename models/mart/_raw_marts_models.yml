@@ -153,7 +153,7 @@ models:
     semantic_model:
       enabled: true
     primary_entity: order_item
-    # purchased_at must be a timestamp in fct_order_items.sql (cast from string)
+    #  purchased_at is cast to date to match the time spine
     agg_time_dimension: purchased_at
 
     data_tests:
@@ -263,3 +263,9 @@ metrics:
     input_metrics:
       - name: total_revenue
       - name: order_count
+
+  - name: cumulative_revenue
+    label: Cumulative Revenue
+    description: "Running total of revenue over time."
+    type: cumulative
+    input_metric: total_revenue

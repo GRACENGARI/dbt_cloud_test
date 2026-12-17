@@ -1,10 +1,11 @@
---Business Question:How many orders per month? What’s the average delivery time? How many were delivered late or cancelled? What’s the average order value?
+
 {{
     config(
-        tags= ['orders']
+        materialized='incremental',
+        unique_key='order_id',
+        tags=['orders']
     )
-    
-    }}
+}}
 
 select
     *,
@@ -12,3 +13,9 @@ select
     date_diff(date(delivered_at), date(estimated_delivery_at), day) as days_vs_estimate,
     coalesce(delivered_at > estimated_delivery_at, false) as is_late
 from {{ ref('int_orders_enriched') }}
+{% if is_incremental() %}
+where purchased_at >= (
+    select timestamp_sub(max(purchased_at), interval 3 day)
+    from {{ this }}
+)
+{% endif %}
