@@ -58,7 +58,7 @@ flowchart LR
 ### Source schema (raw Olist)
 The raw data is normalized across 9 tables: orders, order_items, order_payments, order_reviews, customers, sellers, products, product_category and geolocation.
 
-![Raw source ERD](https://github.com/GRACENGARI/dbt_cloud_test/blob/main/erd%20source%20.png)
+![dbt lineage graph]("C:\Users\HP\Downloads\updated DAG.png")
 
 ### Mart star schema
 The marts reshape this into a star schema: two fact tables and four dimensions.
@@ -78,7 +78,7 @@ The marts reshape this into a star schema: two fact tables and four dimensions.
 
 | Layer | Purpose | Models |
 |---|---|---|
-| **Staging** | 1:1 with sources: rename, cast, clean | `stg_olist_orders`, `stg_olist_order_items`, `stg_olist_order_payments`, `stg_olist_order_reviews`, `stg_olist_customers`, `stg_olist_sellers`, `stg_olist_products`, `stg_olist_product_category` |
+| **Staging** | 1:1 with sources: rename, cast, clean | `stg_olist__orders`, `stg_olist__order_items`, `stg_olist__order_payments`, `stg_olist__order_reviews`, `stg_olist__customers`, `stg_olist__sellers`, `stg_olist__products`, `stg_olist__product_category`, `stg_olist__geolocation` |
 | **Intermediate** | Joins and business logic | `int_order_items_enriched`, `int_order_payments_agg`, `int_order_reviews_agg`, `int_orders_enriched` |
 | **Marts** | Analytics-ready facts and dimensions | `fct_orders`, `fct_order_items`, `dim_customers`, `dim_products`, `dim_sellers`, `dim_date` |
 
