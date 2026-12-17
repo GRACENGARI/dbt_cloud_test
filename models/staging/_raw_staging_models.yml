@@ -167,7 +167,7 @@ models:
                 - canceled
       - name: order_purchased_at
         description: "When the order was placed."
-        data tests:
+        data_tests:
           - not_in_future
       - name: order_approved_at
         description: "When payment was approved."
