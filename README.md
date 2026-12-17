@@ -61,18 +61,11 @@ The raw data is normalized across 9 tables: orders, order_items, order_payments,
 ![dbt lineage graph]("C:\Users\HP\Downloads\updated DAG.png")
 
 ### Mart star schema
-The marts reshape this into a star schema: two fact tables and four dimensions.
+The marts reshape this into a star schema: two fact tables and three dimensions.
 
 ![Mart ERD](https://github.com/GRACENGARI/dbt_cloud_test/blob/main/erd%20marts%20.png)
 
-| Model | Type | Grain | Highlights |
-|---|---|---|---|
-| `fct_orders` | Fact | One row per order | `items_count`, `items_total`, `freight_total`, `payment_total`, `review_score`, `delivery_days`, `is_late` |
-| `fct_order_items` | Fact | One row per order item | `price`, `freight_value`, keys to product, seller and date |
-| `dim_customers` | Dimension | One row per customer | city, state, zip prefix |
-| `dim_products` | Dimension | One row per product | English and Portuguese category, weight and dimensions |
-| `dim_sellers` | Dimension | One row per seller | city, state, zip prefix |
-| `dim_date` | Dimension | One row per day | year, month, day of week, `is_weekend` |
+
 
 ### Layers
 
@@ -80,13 +73,13 @@ The marts reshape this into a star schema: two fact tables and four dimensions.
 |---|---|---|
 | **Staging** | 1:1 with sources: rename, cast, clean | `stg_olist__orders`, `stg_olist__order_items`, `stg_olist__order_payments`, `stg_olist__order_reviews`, `stg_olist__customers`, `stg_olist__sellers`, `stg_olist__products`, `stg_olist__product_category`, `stg_olist__geolocation` |
 | **Intermediate** | Joins and business logic | `int_order_items_enriched`, `int_order_payments_agg`, `int_order_reviews_agg`, `int_orders_enriched` |
-| **Marts** | Analytics-ready facts and dimensions | `fct_orders`, `fct_order_items`, `dim_customers`, `dim_products`, `dim_sellers`, `dim_date` |
+| **Marts** | Analytics-ready facts and dimensions | `fct_orders`, `fct_order_items`, `dim_customers`, `dim_products`, `dim_sellers`, |
 
 ---
 
 ## Lineage
 
-Full DAG for `fct_order_items`, from raw sources through staging, intermediate and marts to the semantic model and its metrics.
+Full DAG from raw sources through staging, intermediate and marts to the semantic model and its metrics.
 
 ![dbt lineage graph](https://github.com/GRACENGARI/dbt_cloud_test/blob/main/lineage%20png.png)
 ![dbt lineage graph](https://github.com/GRACENGARI/dbt_cloud_test/blob/main/Dag%20lineage.png)
@@ -97,7 +90,7 @@ Full DAG for `fct_order_items`, from raw sources through staging, intermediate a
 
 ## Semantic layer and metrics
 
-A MetricFlow semantic model is built on `fct_order_items`, with a `metricflow_time_spine` for time-based aggregation.
+
 
 | Metric | What it measures |
 |---|---|
@@ -107,6 +100,13 @@ A MetricFlow semantic model is built on `fct_order_items`, with a `metricflow_ti
 | `item_count` | Number of items sold |
 | `avg_item_price` | Average item price |
 | `max_item_price` | Highest item price |
+| `total_customers` | Unique customers |
+| `repeat_customers` | Customers with more than one order |
+| `total_lifetime_value` | Sum of customer lifetime value |
+| `avg_lifetime_value` | Average lifetime value per customer |
+| `repeat_customer_rate` | Share of customers who ordered more than once |
+| `average_order_value` | Revenue divided by orders |
+| `cumulative_revenue` | Running total of revenue over time |
 
 Defining metrics once means every dashboard and query uses the same business definitions.
 
@@ -114,7 +114,7 @@ Defining metrics once means every dashboard and query uses the same business def
 
 ## Testing and data quality
 
-- The latest `dbt test` run passed **67 of 67** tests, with 0 warnings and 0 errors.
+- The latest `dbt test` run passed **69 of 69** tests, with 0 warnings and 0 errors.
 - Tests cover keys (`unique`, `not_null`) and relationships between staging, intermediate and mart models.
 <!-- TODO: add singular tests, accepted_values tests or dbt_utils/dbt_expectations tests if used -->
 
